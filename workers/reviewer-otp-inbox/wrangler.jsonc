@@ -2,7 +2,7 @@
   // Email Worker for the store-review and demo sign-in codes.
   //
   // Deploy from THIS directory:  npx wrangler deploy
-  // (the root wrangler.jsonc is the Astro app — a different Worker.)
+  // (the root cloudflare.config.ts is the Astro app, a different Worker.)
   //
   // Each address in OTP_ADDRESSES (src/lib/reviewer-otp.ts) needs its OWN
   // routing rule in the Cloudflare dashboard — there is no wildcard, and an
@@ -16,7 +16,7 @@
   // The KV namespace below was created with:
   //   npx wrangler kv namespace create REVIEWER_OTP
   // The SAME namespace is bound to the union-webapp Worker (root
-  // wrangler.jsonc) so the page can read what this Worker writes.
+  // cloudflare.config.ts) so the page can read what this Worker writes.
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "union-reviewer-otp-inbox",
   "main": "src/index.ts",
