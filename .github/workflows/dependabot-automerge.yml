@@ -2,13 +2,15 @@ name: Dependabot auto-merge
 
 # Auto-merges Dependabot PATCH + MINOR PRs once the required status checks
 # pass. MAJOR bumps are never auto-merged — they get a PR for a human to
-# review. Uses `pull_request_target` so the job runs in the base-repo
-# context with a write-scoped token (Dependabot's own `pull_request` token
-# is read-only and can't enable auto-merge). This job never checks out or
-# runs PR code — it only reads metadata and calls the gh API — so there is
-# no code-injection surface from the PR.
+# review.
+#
+# Uses `pull_request`, not `pull_request_target`: GitHub blocks the latter on
+# public repositories by default, which stopped this workflow from starting at
+# all from December 2026. Dependabot's token is read-only unless the workflow
+# asks for more, so the permissions block below is what lets it enable
+# auto-merge. The job never checks out or runs PR code.
 
-on: pull_request_target
+on: pull_request
 
 permissions:
   contents: write
@@ -16,7 +18,7 @@ permissions:
 
 jobs:
   auto-merge:
-    if: github.actor == 'dependabot[bot]'
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.actor == 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Fetch Dependabot metadata
