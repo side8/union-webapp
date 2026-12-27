@@ -31,7 +31,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
-const ROOT = 'dist'
+const ROOT = '.cloudflare/output/v1'
 
 // Inline elements that sit mid-sentence. Block elements (p, div, li, h2)
 // legitimately abut text, so they are not listed. <span> is deliberately
