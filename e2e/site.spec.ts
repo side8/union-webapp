@@ -183,3 +183,28 @@ test('catches motion that ignores the reduced-motion setting', async ({
     ),
   ).toBe('auto')
 })
+
+for (const [reducedMotion, runs] of [
+  ['no-preference', true],
+  ['reduce', false],
+] as const) {
+  test(`catches the page cross-fade breaking: motion ${reducedMotion}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion })
+    await page.addInitScript(() => {
+      addEventListener('pagereveal', (e) => {
+        document.documentElement.dataset.faded = String(
+          Boolean((e as Event & { viewTransition?: unknown }).viewTransition),
+        )
+      })
+    })
+    await page.goto('/')
+    await page.locator('footer').getByRole('link', { name: 'Support' }).click()
+    await expect(page).toHaveURL('/support/')
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-faded',
+      String(runs),
+    )
+  })
+}
