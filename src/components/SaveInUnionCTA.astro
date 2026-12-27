@@ -20,6 +20,7 @@
 
 // App Store numeric ID (6770460200) and Android package
 // (app.unionwith) both match union-app's eas.json / app.json.
+import StoreBadges from './StoreBadges.astro'
 ---
 
 <section class="cta-card">
@@ -27,14 +28,7 @@
   <p class="hint">
     Install Union and tap the link again — your saved prayer lands in your journal alongside the rest.
   </p>
-  <div class="store-links">
-    <a class="store-badge" href="https://apps.apple.com/app/id6770460200">
-      <img src="/badges/app-store-badge.svg" alt="Download on the App Store" />
-    </a>
-    <a class="store-badge" href="https://play.google.com/store/apps/details?id=app.unionwith">
-      <img src="/badges/google-play-badge.png" alt="Get it on Google Play" />
-    </a>
-  </div>
+  <StoreBadges />
 </section>
 
 <style>
@@ -53,26 +47,5 @@
   .hint {
     color: var(--ink-soft);
     margin: 0 0 24px 0;
-  }
-  .store-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px;
-  }
-  .store-badge {
-    display: inline-flex;
-    /* Clear space around each badge per brand guidelines. */
-    padding: 4px;
-  }
-  .store-badge img {
-    /* Both badges the same height — "same size". Both assets are
-       cropped tight to their artwork, so equal height = equal visible
-       height. Google's badge is wider only because "Google Play" is a
-       longer word than "App Store"; that horizontal difference is
-       intrinsic to the official lockups. */
-    height: 44px;
-    width: auto;
-    display: block;
   }
 </style>

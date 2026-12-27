@@ -1,0 +1,76 @@
+---
+// Official App Store and Google Play badges, shown at equal height. The
+// artwork must not be altered (brand guidelines), so hover feedback moves the
+// link around it. Width and height match each file's own proportions.
+interface Props {
+  center?: boolean
+}
+const { center = false } = Astro.props
+---
+
+<div class:list={['store-links', { center }]}>
+  <a class="store-badge" href="https://apps.apple.com/app/id6770460200">
+    <img
+      src="/badges/app-store-badge.svg"
+      alt="Download on the App Store"
+      width="144"
+      height="48"
+    />
+  </a>
+  <a
+    class="store-badge"
+    href="https://play.google.com/store/apps/details?id=app.unionwith"
+  >
+    <img
+      src="/badges/google-play-badge.png"
+      alt="Get it on Google Play"
+      width="161"
+      height="48"
+    />
+  </a>
+</div>
+
+<style>
+  .store-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+  .store-links.center {
+    justify-content: center;
+    margin-top: 40px;
+  }
+  .store-badge {
+    display: inline-flex;
+    position: relative;
+    /* Clear space around each official badge per brand guidelines. */
+    padding: 4px;
+  }
+  .store-badge img {
+    height: 48px;
+    width: auto;
+  }
+  .store-badge::after {
+    content: '';
+    position: absolute;
+    inset: auto 4px -4px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .store-badge:hover::after,
+  .store-badge:focus-visible::after {
+    transform: scaleX(1);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .store-badge,
+    .store-badge::after {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .store-badge:hover {
+      transform: translateY(-3px);
+    }
+  }
+</style>

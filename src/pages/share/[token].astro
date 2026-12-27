@@ -38,12 +38,12 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow')
 Astro.response.headers.set('Cache-Control', 'private, no-store')
 ---
 
-<Layout title={view.title} description={view.description}>
+<Layout title={view.title} description={view.description} listed={false}>
   <Fragment slot="head">
     <ShareMeta title={view.title} description={view.description} />
   </Fragment>
 
-  <main class="share-shell">
+  <main id="main" tabindex="-1" class="share-shell">
     {view.component === 'voice' && view.resolved.kind === 'alive' && (
       <SharePageVoice
         audioUrl={view.resolved.audio_url}

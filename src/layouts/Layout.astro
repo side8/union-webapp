@@ -1,22 +1,41 @@
 ---
+import '@fontsource-variable/eb-garamond'
+import '@fontsource-variable/eb-garamond/wght-italic.css'
+import '@fontsource-variable/ibm-plex-sans'
+import garamond from '@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2?url'
+import garamondItalic from '@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-italic.woff2?url'
 import '../styles/global.css'
 
 // Shared document shell for the marketing site. Provides <head> (fonts
 // + meta) and the `.wrap` container; pages slot in their header,
 // content, and footer. EB Garamond (display + body) and IBM Plex Sans
-// (UI labels) loaded from Google Fonts via <link rel="preconnect"> for
-// fast first paint.
+// (UI labels) are served from this site, so reading a page about a private
+// prayer app never tells a third party about the visit.
 
 interface Props {
   title: string
   description?: string
+  /**
+   * False for pages that must stay out of search and link previews. Private
+   * links (/share, /play-review) carry a token in the URL, so they must never
+   * emit a canonical or og:url.
+   */
+  listed?: boolean
 }
 
-const { title, description } = Astro.props
-const fullTitle = title === 'Union' ? 'Union' : `${title} · Union`
+const { title, description, listed = true } = Astro.props
+const fullTitle = title === 'Union' ? 'Union · A private prayer companion' : `${title} · Union`
 const meta =
   description ??
   'Union is a private prayer companion. Bring what is on your heart and Union meets you with the prayers Christians have prayed for centuries.'
+const url = listed ? new URL(Astro.url.pathname, Astro.site).href : null
+const card = new URL('/og-card.png', Astro.site).href
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Union',
+  url: new URL('/', Astro.site).href,
+})
 ---
 
 <!doctype html>
@@ -29,15 +48,41 @@ const meta =
     <meta name="description" content={meta} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" href={garamond} as="font" type="font/woff2" crossorigin />
     <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="preload"
+      href={garamondItalic}
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
+    {
+      url ? (
+        <Fragment>
+          <link rel="canonical" href={url} />
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content="Union" />
+          <meta property="og:url" content={url} />
+          <meta property="og:title" content={fullTitle} />
+          <meta property="og:description" content={meta} />
+          <meta property="og:image" content={card} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta
+            property="og:image:alt"
+            content="Union. Pray with the whole church behind you."
+          />
+          <meta name="twitter:card" content="summary_large_image" />
+          <script is:inline type="application/ld+json" set:html={jsonLd} />
+        </Fragment>
+      ) : (
+        !Astro.slots.has('head') && <meta name="robots" content="noindex" />
+      )
+    }
     <slot name="head" />
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <div class="wrap">
       <slot />
     </div>

@@ -16,6 +16,7 @@ const toc = [
 >
   <Header back />
 
+  <main id="main" tabindex="-1">
   <section class="title-block">
     <div>
       <div class="eyebrow">Support</div>
@@ -51,7 +52,7 @@ const toc = [
     </div>
   </section>
 
-  <main class="doc">
+  <div class="doc">
     <aside class="toc" aria-label="Contents">
       <div class="lbl">Contents</div>
       <ol>
@@ -81,7 +82,7 @@ const toc = [
               <p class="a">
                 Sign into the app, head to <strong>Settings</strong>, and
                 tap <strong>Delete Account</strong>. If you can't reach the app,
-                see <a class="inline" href="/delete-account"
+                see <a class="inline" href="/delete-account/"
                   >Delete your account</a
                 > for how to ask us instead, and what gets removed.
               </p>
@@ -107,7 +108,7 @@ const toc = [
               </p>
               <ul class="list">
                 <li>Your device type</li>
-                <li>iOS version</li>
+                <li>iOS or Android version</li>
                 <li>App version</li>
                 <li>A short description of the issue</li>
               </ul>
@@ -144,6 +145,7 @@ const toc = [
         <div class="line"></div>
       </div>
     </article>
+  </div>
   </main>
 
   <Footer />
@@ -210,7 +212,7 @@ const toc = [
     font-size: 10.5px;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: rgba(243, 236, 223, 0.55);
+    color: rgba(243, 236, 223, 0.72);
     font-weight: 500;
     margin-top: 14px;
   }
@@ -278,6 +280,10 @@ const toc = [
     grid-template-columns: 48px 1fr;
     gap: 24px;
     align-items: start;
+  }
+  /* The number is the marker; drop the dash .prose li adds. */
+  .faq > li::before {
+    content: none;
   }
   .faq > li:last-child {
     border-bottom: 1px solid var(--rule);

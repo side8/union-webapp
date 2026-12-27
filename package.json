@@ -13,10 +13,14 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "gen:types": "wrangler types",
-    "typecheck": "wrangler types && astro check"
+    "typecheck": "wrangler types && astro check",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.9",
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/eb-garamond": "6.0.1",
+    "@fontsource-variable/ibm-plex-sans": "6.0.1",
     "@supabase/supabase-js": "^2.119.2",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
@@ -24,6 +28,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@playwright/test": "1.66.1",
     "@vitest/coverage-v8": "^4.1.11",
     "typescript": "^6.0.3",
     "vitest": "^4.1.11"

@@ -26,6 +26,8 @@ Then open <http://localhost:4321>.
 | `/` | `src/pages/index.astro` | Landing — wordmark, strapline, "in private beta" pointer |
 | `/privacy` | `src/pages/privacy.astro` | Privacy policy. Required by App Store Connect. Names the OpenAI/Anthropic data flow per the PII invariant in `union-supabase/checkin/embed.ts` + `score.ts`. |
 | `/terms` | `src/pages/terms.astro` | Terms of use. |
+| `/delete-account` | `src/pages/delete-account.astro` | How to delete an account. Declared in Play Console. |
+| any missing address | `src/pages/404.astro` | Page not found. |
 | `/support` | `src/pages/support.astro` | Help + contact + crisis-support pointers. Linked from App Store Connect's "Support URL" field. |
 
 All four pages share `src/layouts/Layout.astro` which provides the header (nav) and footer (contact email).
@@ -52,6 +54,25 @@ After that, every push to `main` rebuilds + redeploys in ~30 seconds. Preview de
 ## Design tokens
 
 `src/styles/global.css` mirrors `union-app/tailwind.config.js`. When the app's tokens evolve, update them here too so the marketing site stays visually consistent. There's no shared package yet; treat the two surfaces as manually synced.
+
+Fonts (EB Garamond, IBM Plex Sans) are served from this site through the `@fontsource-variable` packages. Don't link to Google Fonts: it tells a third party about every visit.
+
+## Link previews and search
+
+`src/layouts/Layout.astro` writes the canonical link, link-preview tags and structured data. Pages that must stay out of search pass `listed={false}`; the share and store-review pages need this because their URLs carry a private token.
+
+`public/og-card.png` is the preview picture. Redraw it with `node scripts/render-og-card.mjs`.
+
+## Checks
+
+```bash
+npm test                               # unit tests
+npm run build
+node scripts/check-html-spacing.mjs    # missing spaces around inline tags
+npm run test:e2e                       # browser checks on the built site
+```
+
+The browser checks need Chromium once: `npx playwright install chromium`. CI runs all four on every PR.
 
 ## Out of scope (deliberately)
 

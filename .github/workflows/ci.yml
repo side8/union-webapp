@@ -41,3 +41,11 @@ jobs:
       # production).
       - name: Check rendered HTML spacing
         run: node scripts/check-html-spacing.mjs
+
+      # Real-browser checks on the built site: clipped text, the 404, link
+      # previews and third-party requests are all invisible in the source.
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser checks
+        run: npm run test:e2e

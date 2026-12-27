@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config'
 import cloudflare from '@astrojs/cloudflare'
+import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 
 // Hybrid: pages stay statically prerendered (default in Astro 6
@@ -16,8 +17,11 @@ import tailwindcss from '@tailwindcss/vite'
 // platformProxy option is needed (and that option was removed in
 // this adapter version).
 export default defineConfig({
+  // Canonical links, link previews and the sitemap need absolute addresses.
+  site: 'https://unionwith.app',
   output: 'static',
   adapter: cloudflare(),
+  integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
   },

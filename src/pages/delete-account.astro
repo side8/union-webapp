@@ -16,7 +16,7 @@ import Footer from '../components/Footer.astro'
 // If that behaviour changes, this page must change with it.
 //
 // STRUCTURE: mirrors privacy.astro exactly — title-block, then
-// <main class="doc"> with a .toc aside and an <article class="prose">, and NO
+// <div class="doc"> with a .toc aside and an <article class="prose">, and NO
 // scoped <style> block. Those classes live in src/styles/global.css. The first
 // version of this page invented its own layout with bare <section>/<h2> and
 // borrowed class names from support.astro, whose styles are SCOPED to that
@@ -32,10 +32,11 @@ const toc = [
 
 <Layout
   title="Delete your account"
-  description="How to delete your Union account and the data held with it."
+  description="How to delete your Union account and the data held with it, in the app or by email, and what gets removed."
 >
   <Header back />
 
+  <main id="main" tabindex="-1">
   <section class="title-block">
     <div>
       <div class="eyebrow">Your data</div>
@@ -49,7 +50,7 @@ const toc = [
     </dl>
   </section>
 
-  <main class="doc">
+  <div class="doc">
     <aside class="toc" aria-label="Contents">
       <div class="lbl">Contents</div>
       <ol>
@@ -77,8 +78,8 @@ const toc = [
         <li>Confirm. Your account and its data are removed immediately.</li>
       </ol>
       <p>
-        One thing worth knowing: deleting your account does <strong>not</strong>
-        cancel a subscription bought through the App Store or Google Play. Those
+        One thing worth knowing: deleting your account
+        does <strong>not</strong> cancel a subscription bought through the App Store or Google Play. Those
         are managed by the store, not by us. To stop future payments, cancel the
         subscription in your Apple or Google account settings as well.
       </p>
@@ -152,10 +153,11 @@ const toc = [
         >.
       </p>
       <p>
-        Our <a class="inline" href="/privacy">Privacy Policy</a> explains what we
+        Our <a class="inline" href="/privacy/">Privacy Policy</a> explains what we
         collect and why.
       </p>
     </article>
+  </div>
   </main>
 
   <Footer />
