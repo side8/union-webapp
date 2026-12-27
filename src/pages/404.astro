@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+---
+
+<Layout
+  title="Page not found"
+  description="This page isn't here. Go back to Union, or write to us if you need help."
+  listed={false}
+>
+  <Header />
+  <main id="main" tabindex="-1" class="missing">
+    <h1>This page isn’t <em>here.</em></h1>
+    <p>
+      The link may be old, or the address mistyped. If you were looking for
+      help, <a class="inline" href="/support/">write to us</a>.
+    </p>
+    <a class="back" href="/">
+      <span class="arr" aria-hidden="true">←</span> Back to Union
+    </a>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .missing {
+    min-height: 60vh;
+    padding: 64px 0 96px;
+  }
+  h1 {
+    font-weight: 500;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 1;
+    letter-spacing: -0.018em;
+    margin: 0;
+    max-width: 11ch;
+    text-wrap: balance;
+  }
+  h1 em {
+    font-weight: 400;
+    color: var(--accent);
+  }
+  p {
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 32px 0;
+    max-width: 30em;
+  }
+</style>

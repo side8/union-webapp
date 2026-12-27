@@ -1,5 +1,5 @@
 // Fails the build if any rendered page has a word glued straight onto an
-// inline tag — "and tapDelete Account", "write toprivacy@unionwith.app".
+// inline tag, on either side of it — "and tapDelete Account", "write toprivacy@unionwith.app".
 //
 // Run:  node scripts/check-html-spacing.mjs      (after `npm run build`)
 //
@@ -54,6 +54,9 @@ const TAGS = INLINE.join('|')
 const PATTERNS = [
   { name: 'glued', re: new RegExp(`[A-Za-z,;:]<(${TAGS})[ >]`, 'g') },
   { name: 'newline-before-tag', re: new RegExp(`[A-Za-z,;:]\\n\\s*<(${TAGS})[ >]`, 'g') },
+  // The same defect on the other side: "does <strong>not</strong>cancel".
+  { name: 'glued-after', re: new RegExp(`</(${TAGS})>[A-Za-z]`, 'g') },
+  { name: 'newline-after-tag', re: new RegExp(`</(${TAGS})>\\n\\s*[A-Za-z]`, 'g') },
 ]
 
 function htmlFiles(dir) {
@@ -99,7 +102,7 @@ for (const file of files) {
 
 if (failures > 0) {
   console.error(
-    `\n${failures} missing space(s) before an inline tag.\n` +
+    `\n${failures} missing space(s) beside an inline tag.\n` +
       'Keep the space and the opening tag on the SAME source line — a line\n' +
       'break there survives local build but is stripped by minification.',
   )

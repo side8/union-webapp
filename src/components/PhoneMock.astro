@@ -191,8 +191,9 @@ const {
   .phone-mount {
     position: relative;
     z-index: 1;
-    transform: scale(0.85);
-    transform-origin: center;
+    /* zoom, not transform: the scaled size must count in layout, or the
+       400px device widens the page on phones. */
+    zoom: 0.85;
   }
 
   .device {
@@ -420,7 +421,12 @@ const {
 
   @media (max-width: 1000px) {
     .phone-mount {
-      transform: scale(0.78);
+      zoom: 0.78;
+    }
+  }
+  @media (max-width: 360px) {
+    .phone-mount {
+      zoom: 0.68;
     }
   }
 </style>

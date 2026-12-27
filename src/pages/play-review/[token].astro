@@ -121,12 +121,13 @@ Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0')
 <Layout
   title="Sign-in code"
   description="Sign-in code for app review."
+  listed={false}
 >
   <Fragment slot="head">
     <meta name="robots" content="noindex, nofollow, noarchive" />
   </Fragment>
 
-  <main class="wrap">
+  <main id="main" tabindex="-1" class="wrap">
     {!tokenOk && (
       <section>
         <h1>Not found</h1>

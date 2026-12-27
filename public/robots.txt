@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /share/
+
+Sitemap: https://unionwith.app/sitemap-index.xml

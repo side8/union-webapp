@@ -6,15 +6,16 @@
    page's scoped <style>. */
 
 :root {
-  --display-font: 'EB Garamond', Georgia, serif;
-  --body-font: 'EB Garamond', Georgia, serif;
-  --ui-font: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --display-font: 'EB Garamond Variable', Georgia, serif;
+  --body-font: 'EB Garamond Variable', Georgia, serif;
+  --ui-font: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
 
   --paper: #f1e9d9;
   --paper-warm: #f7efe0;
   --ink: #1c1813;
   --ink-soft: #4a4036;
-  --ink-mute: #8a7d6b;
+  /* Small labels: at least 4.5:1 on every part of the page gradient. */
+  --ink-mute: #655a4b;
   --rule: rgba(28, 24, 19, 0.16);
   --rule-strong: rgba(28, 24, 19, 0.32);
   --accent: #6b2a1c;
@@ -36,8 +37,38 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  /* Pages cross-fade instead of cutting. */
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper-warm);
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--paper-warm);
+  font-family: var(--ui-font);
+  font-size: 14px;
+}
+.skip:not(:focus) {
+  transform: translateY(-200%);
 }
 
 body {
@@ -59,10 +90,65 @@ img {
   max-width: 100%;
 }
 
+/* One hover gesture for every text link: a rule drawn from the left. */
+nav.top a,
+.back,
+.toc a,
+.meta dd a,
+.inline,
+.privacy a,
+.note-link,
+footer.site .legal a {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px
+    no-repeat;
+}
+nav.top a:hover,
+.back:hover,
+.toc a:hover,
+.meta dd a:hover,
+.inline:hover,
+.privacy a:hover,
+.note-link:hover,
+footer.site .legal a:hover {
+  background-size: 100% 1px;
+}
+.inline {
+  color: var(--accent);
+  border-bottom: 1px solid rgba(107, 42, 28, 0.35);
+}
+.word .dot {
+  transform-origin: center;
+}
+.word:hover .dot {
+  transform: scale(1.6);
+}
+@media (prefers-reduced-motion: no-preference) {
+  nav.top a,
+  .back,
+  .toc a,
+  .meta dd a,
+  .inline,
+  .privacy a,
+  .note-link,
+  footer.site .legal a {
+    transition:
+      background-size 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.2s ease;
+  }
+  .word .dot {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
+}
+/* The accent ring disappears on the dark cards. */
+.privacy :focus-visible,
+.email-card :focus-visible {
+  outline-color: var(--accent-2);
 }
 
 /* ───── layout container ───── */
@@ -128,6 +214,7 @@ nav.top a {
   text-transform: uppercase;
   font-weight: 500;
   color: var(--ink-soft);
+  padding: 8px 0;
 }
 nav.top a:hover {
   color: var(--ink);
@@ -147,6 +234,7 @@ nav.top a:hover {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  padding: 8px 0;
 }
 .back:hover {
   color: var(--ink);
@@ -409,6 +497,25 @@ nav.top a:hover {
   background: var(--accent);
   opacity: 0.7;
 }
+.prose > ol {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+  counter-reset: step;
+}
+.prose > ol li {
+  counter-increment: step;
+  margin-bottom: 10px;
+}
+.prose > ol li::before {
+  content: counter(step) '.';
+  top: 0;
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--accent);
+  opacity: 1;
+}
 .prose a.inline {
   color: var(--accent);
   border-bottom: 1px solid rgba(107, 42, 28, 0.35);
@@ -451,8 +558,12 @@ footer.site .legal {
   text-transform: uppercase;
   color: var(--ink-mute);
   display: flex;
-  gap: 28px;
+  flex-wrap: wrap;
+  gap: 8px 28px;
   align-items: center;
+}
+footer.site .legal a {
+  padding: 8px 0;
 }
 footer.site .legal a:hover {
   color: var(--ink);
